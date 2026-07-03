@@ -23,16 +23,14 @@ MAIL_FROM=Promos Italia | Nuovo Lead <noreply@tuodominio.it>
 
 ## Deploy Cloudflare Pages
 
-Impostazioni consigliate:
+Se Cloudflare ti chiede `Build command` e `Deploy command`, usa:
 
 ```text
-Framework preset: Vite
-Build command: cd frontend && npm install && npm run build
-Build output directory: frontend/dist
-Functions directory: backend/functions
+Build command: npm install --prefix frontend && npm run build --prefix frontend
+Deploy command: npx wrangler deploy
 ```
 
-L'endpoint backend sara:
+Il deploy usa `wrangler.jsonc`: pubblica `frontend/dist` come asset statici e serve l'endpoint backend:
 
 ```text
 POST /api/submit
