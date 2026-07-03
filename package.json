@@ -1,0 +1,10 @@
+{
+  "name": "qr-form",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node backend/local-dev-server.mjs",
+    "build": "npm run build --prefix frontend"
+  }
+}
